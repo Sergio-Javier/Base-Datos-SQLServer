@@ -1,5 +1,6 @@
 #!make
 include .env
+export $(shell sed 's/=.*//' .env)
 
 SERVICE_NAME=mysql
 HOST=127.0.0.1
@@ -26,15 +27,14 @@ info:
 
 up:
 	@echo "Create the instance of docker"
-	docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
-
-	@echo "Waiting for MySQL to be ready..."
-	bash mysql_wait.sh
-
-
-	@echo "Create the import and run de script"
-	docker exec -it $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source $(DATABASE_CREATION);"
-	docker exec -it $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
+    docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
+    @echo "Waiting for MySQL to be ready..."
+    bash mysql_wait.sh
+    @echo "Importing database structure..."
+    # Eliminamos el espacio entre -p y la variable
+    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source $(DATABASE_CREATION);"
+    @echo "Importing population data..."
+    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
 
 objects:
 	@echo "Create objects in database"
@@ -48,14 +48,8 @@ test-db:
 	docker exec -it $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source ./sql_project/check_db_objects.sql";
 
 access-db:
-	@echo "Access to db-client"
-	docker exec -it $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD)
-access-db-p_anderson:
-	@echo "Access to db-client"
-	docker exec -it $(SERVICE_NAME) mysql -u p_anderson -panderson123
-access-db-t_ariel:
-	@echo "Access to db-client"
-	docker exec -it $(SERVICE_NAME) mysql -u t_ariel -pannone123
+	@echo "Access to db-client as root"
+    docker exec -it $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE)
 
 backup-db:
 	@echo "Back up database by structure and data"

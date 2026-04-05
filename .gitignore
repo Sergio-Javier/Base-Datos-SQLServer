@@ -1,0 +1,5 @@
+.env
+.env.local
+.vscode/
+*.log
+docker/db_data/  # O la carpeta donde mapees el volumen de la DB
