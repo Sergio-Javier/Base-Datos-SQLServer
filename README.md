@@ -66,3 +66,14 @@ Docker: Recuerda que si cambias tu contraseña en el .env, deberás ejecutar doc
 
 ¿Cómo sé si todo funcionó?
 Una vez ejecutado make all, puedes correr make test-db. Deberías ver un listado de tablas como PACIENTE, TURNO y TRIAJE_BIOSEGURIDAD indicando que el entorno está listo para el análisis de datos.
+
+👥 Cómo trabajarán ellos en conjunto
+Para que todos vean el progreso y no haya choques, diles que sigan esta rutina:
+
+
+Antes de empezar el día: Ejecutar git pull para descargar lo que otros subieron.
+
+Sincronizar la DB: Después del pull, ejecutar make all. Esto actualizará su base de datos local en Docker con las nuevas tablas o cambios que hicieron sus compañeros.
+
+
+Subir avances: Cuando terminen un archivo en database_objects/, hacer git add, git commit y git push.
