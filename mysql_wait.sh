@@ -9,11 +9,11 @@ else
 fi
 
 # Esperar hasta que MySQL esté listo
-# Usamos -h 127.0.0.1 para forzar conexión TCP y evitar errores de socket
-# Quitamos el espacio entre -p y la contraseña
+# Eliminamos -it y usamos -i para evitar errores de TTY en scripts
+# Forzamos host 127.0.0.1 y usuario root directamente
 until docker exec -i mysql mysql -h 127.0.0.1 -u root -p${MYSQL_ROOT_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1
 do
-    echo "Esperando a que MySQL esté listo para recibir conexiones..."
+    echo "Esperando a que MySQL acepte conexiones..."
     sleep 2
 done
 

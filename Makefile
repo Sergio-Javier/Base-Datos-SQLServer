@@ -23,15 +23,15 @@ all: info up objects
 
 info:
 	@echo "This is a project for $(DATABASE)"
-	
 
+	
 up:
 	@echo "Create the instance of docker"
 	docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
 	@echo "Waiting for MySQL to be ready..."
 	bash mysql_wait.sh
 	@echo "Importing database structure..."
-# Eliminamos el espacio entre -p y la variable
+	# Usamos root directamente para la administración inicial
 	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source $(DATABASE_CREATION);"
 	@echo "Importing population data..."
 	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
@@ -39,8 +39,8 @@ up:
 objects:
 	@echo "Create objects in database"
 	@for file in $(FILES); do \
-	    echo "Process $$file and add to the database: $(DATABASE_NAME)"; \
-	docker exec -i $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD) -e "source ./sql_project/database_objects/$$file.sql"; \
+	    echo "Process $$file and add to the database: $(DATABASE)"; \
+	    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source ./sql_project/database_objects/$$file.sql"; \
 	done
 
 test-db:
