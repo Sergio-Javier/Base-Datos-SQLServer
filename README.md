@@ -61,8 +61,9 @@ MYSQL_USER=root
 Hemos automatizado la creación de la base de datos, las tablas y los objetos (vistas, funciones, etc.) mediante un Makefile.
 
 Ejecuta el siguiente comando en la terminal:
-
+```bash
 make all
+```
 
 ¿Qué hace este comando?
 
