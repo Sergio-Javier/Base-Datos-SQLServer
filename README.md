@@ -52,7 +52,9 @@ Al abrir el Codespace, el sistema detectará el archivo `docker-compose.yml`. Si
 ```env
 MYSQL_DATABASE=clinica_resonancias
 MYSQL_ROOT_PASSWORD=root
-MYSQL_USER=root```
+MYSQL_USER=root
+
+---
 
 # Despliegue Automático
 Hemos automatizado la creación de la base de datos, las tablas y los objetos (vistas, funciones, etc.) mediante un Makefile.
@@ -81,6 +83,8 @@ make all
 
 * make down: Detiene los servicios y limpia el contenedor.
 
+---
+
 # 📂 Estructura del Proyecto SQL
 
 El progreso del equipo se organiza en la carpeta sql_project/:
@@ -91,6 +95,8 @@ database_objects/: Carpeta con scripts individuales para Vistas, Funciones y Sto
 
 check_db_objects.sql: Consultas de auditoría para verificar el estado de la DB.
 
+---
+
 # 🤝 Reglas de Sincronización
 
 No subas el archivo .env: Ya está configurado en el .gitignore.
@@ -99,8 +105,12 @@ Actualizaciones: Si un compañero añade una nueva vista o tabla, haz git pull y
 
 Docker: Recuerda que si cambias tu contraseña en el .env, deberás ejecutar docker compose down -v para que MySQL tome los nuevos cambios.
 
+---
+
 # ✅ ¿Cómo sé si todo funcionó?
 Una vez ejecutado make all, puedes correr make test-db. Deberías ver un listado de tablas como PACIENTE, TURNO y TRIAJE_BIOSEGURIDAD indicando que el entorno está listo para el análisis de datos.
+
+---
 
 #👥 Cómo trabajarán ellos en conjunto
 
