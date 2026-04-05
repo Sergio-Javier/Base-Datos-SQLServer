@@ -24,25 +24,25 @@ all: info up objects
 info:
 	@echo "This is a project for $(DATABASE)"
 
-	
+
 up:
-	@echo "Create the instance of docker"
+	@echo "Levantando contenedores..."
 	docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
-	@echo "Waiting for MySQL to be ready..."
+	@echo "Esperando validación..."
 	bash mysql_wait.sh
-	@echo "Importing database structure..."
-	# Usamos root directamente para la administración inicial
-	docker exec -i $(SERVICE_NAME) mysql -u root -p'$(PASSWORD)' -e "source $(DATABASE_CREATION);"
+	@echo "Inyectando estructura..."
+	# Cambiamos -e "source..." por el redireccionamiento <
+	docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" $(DATABASE) < $(DATABASE_CREATION)
 	@echo "Importing population data..."
-	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
+	docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" --local-infile=1 $(DATABASE) < $(DATABASE_POPULATION)
 
 objects:
-	@echo "Create objects in database"
+	@echo "Creando objetos..."
 	@for file in $(FILES); do \
-	    echo "Process $$file and add to the database: $(DATABASE)"; \
-	    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source ./sql_project/database_objects/$$file.sql"; \
+	    echo "Procesando $$file en la base $(DATABASE)..."; \
+	    docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" $(DATABASE) < ./sql_project/database_objects/$$file.sql; \
 	done
-
+	
 test-db:
 	@echo "Testing the tables"
 	docker exec -i $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source ./sql_project/check_db_objects.sql";
