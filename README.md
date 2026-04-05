@@ -52,7 +52,7 @@ Al abrir el Codespace, el sistema detectará el archivo `docker-compose.yml`. Si
 ```env
 MYSQL_DATABASE=clinica_resonancias
 MYSQL_ROOT_PASSWORD=root
-MYSQL_USER=root
+MYSQL_USER=root```
 
 # Despliegue Automático
 Hemos automatizado la creación de la base de datos, las tablas y los objetos (vistas, funciones, etc.) mediante un Makefile.
