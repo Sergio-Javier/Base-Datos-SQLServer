@@ -11,7 +11,7 @@ Se iniciara con una base de datos transaccional con la cual recolectar informaci
 donde se obtendra informacion variada de la cantidad de pacientes atendidos en determinado tiempo, la division de los grupos demograficos, quienes fueron aptos o no, etc.
 
 
---------- INFORMACION IMPORTANTE SOBRE LA ESTRUCTURA OPTADA Y ALGUNAS ESPECIFICACIONES-------------------------------
+--------- INFORMACION IMPORTANTE SOBRE LA ESTRUCTURA OPTADA Y ALGUNAS ESPECIFICACIONES---------
 
 Desde una perspectiva de arquitectura de datos, este diseño es altamente funcional y robusto para resolver la problemática planteada. La estructura captura los puntos críticos de fricción donde se pierde eficiencia operativa.Para transformar esta base transaccional (OLTP) en un Data Warehouse (DWH) enfocado en reducir cancelaciones y evaluar la aptitud del paciente, estas son las razones por las cuales el modelo actual es útil:
 
