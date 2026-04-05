@@ -36,7 +36,10 @@ Propuesta de Estructura para el Data Warehouse (Modelo en Estrella)
 
 🚀 Inicio Rápido (Colaboradores)Para trabajar en este proyecto utilizando GitHub Codespaces, sigue estos pasos:
 
-    1. Configuración del EntornoAl abrir el Codespace, el sistema detectará el archivo docker-compose.yml. Sin embargo, antes de iniciar, debes configurar tus credenciales:Localiza el archivo .env.example en la raíz. Crea una copia y renómbrala a .env. Dentro del .env, define tus variables (puedes usar las de ejemplo o las tuyas propias):
+    1. Configuración del Entorno
+    
+    Al abrir el Codespace, el sistema detectará el archivo docker-compose.yml. Sin embargo, antes de iniciar, debes configurar tus credenciales:
+    Localiza el archivo .env.example en la raíz. Crea una copia y renómbrala a .env. Dentro del .env, define tus variables (puedes usar las de ejemplo o las tuyas propias):
 
 Fragmento de códigoMYSQL_DATABASE=clinica_resonancias
 MYSQL_ROOT_PASSWORD=root
@@ -44,15 +47,22 @@ MYSQL_USER=root
 
 Nota: El archivo .env está ignorado por Git para proteger tu configuración personal. 
 
-    2. Despliegue AutomáticoHemos automatizado la creación de la base de datos, las tablas y los objetos (vistas, funciones, etc.) mediante un Makefile. Ejecuta el siguiente comando en la terminal:Bashmake all
-¿Qué hace este comando?Up: Levanta el contenedor de MySQL en segundo plano. Wait: Ejecuta un script de cortesía para asegurar que el motor de la base de datos esté listo. Structure: Crea automáticamente la base de datos clinica_resonancias y todas sus tablas. Objects: Carga las vistas, funciones, procedimientos y triggers definidos en el proyecto. 
+    2. Despliegue AutomáticoHemos automatizado la creación de la base de datos, las tablas y los objetos (vistas, funciones, etc.) mediante un Makefile. 
+    Ejecuta el siguiente comando en la terminal: make all
+¿Qué hace este comando?
+Up: Levanta el contenedor de MySQL en segundo plano.
+Wait: Ejecuta un script de cortesía para asegurar que el motor de la base de datos esté listo.
+Structure: Crea automáticamente la base de datos clinica_resonancias y todas sus tablas.
+Objects: Carga las vistas, funciones, procedimientos y triggers definidos en el proyecto. 
 
 🛠️ Comandos Útiles del Makefile
 make up = Solo levanta el contenedor e inyecta la estructura básica.
 make test-db = Ejecuta un script de verificación para ver las tablas creadas.
 make access-db = Te da acceso directo a la terminal de MySQL dentro del contenedor.make downDetiene los servicios y limpia el contenedor.
 
-📂 Estructura del Proyecto SQLEl progreso del equipo se organiza en la carpeta sql_project/:
+📂 Estructura del Proyecto SQL
+
+El progreso del equipo se organiza en la carpeta sql_project/:
 
 database_structure.sql: Esquema principal de tablas (Pacientes, Turnos, Triaje).
 database_objects/: Carpeta con scripts individuales para Vistas, Funciones y Stored Procedures.
