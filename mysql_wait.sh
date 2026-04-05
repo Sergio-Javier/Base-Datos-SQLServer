@@ -1,20 +1,15 @@
 #!/bin/bash
+# Carga variables del .env
+export $(grep -v '^#' .env | xargs)
 
-# Carga el archivo .env
-if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs)
-else
-    echo ".env file not found"
-    exit 1
-fi
+echo "Verificando estado del servidor MySQL..."
 
-# Esperar hasta que MySQL esté listo
-# Eliminamos -it y usamos -i para evitar errores de TTY en scripts
-# Forzamos host 127.0.0.1 y usuario root directamente
-until docker exec -i mysql mysql -h 127.0.0.1 -u root -p${MYSQL_ROOT_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1
+# Intentamos un ping. Si falla por password vacío o por el correcto, 
+# igual nos dice que el proceso mysqld ya responde.
+until docker exec -i mysql mysql -u root -p${MYSQL_ROOT_PASSWORD} -e "SELECT 1;" > /dev/null 2>&1
 do
-    echo "Esperando a que MySQL acepte conexiones..."
+    echo "MySQL está iniciando procesos internos... (esperando ping)"
     sleep 2
 done
 
-echo "MySQL está listo."
+echo "¡Conexión establecida exitosamente!"

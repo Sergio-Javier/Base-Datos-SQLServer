@@ -32,7 +32,7 @@ up:
 	bash mysql_wait.sh
 	@echo "Importing database structure..."
 	# Usamos root directamente para la administración inicial
-	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source $(DATABASE_CREATION);"
+	docker exec -i $(SERVICE_NAME) mysql -u root -p'$(PASSWORD)' -e "source $(DATABASE_CREATION);"
 	@echo "Importing population data..."
 	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
 
