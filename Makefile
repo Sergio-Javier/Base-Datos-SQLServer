@@ -27,39 +27,39 @@ info:
 
 up:
 	@echo "Create the instance of docker"
-    docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
-    @echo "Waiting for MySQL to be ready..."
-    bash mysql_wait.sh
-    @echo "Importing database structure..."
-    # Eliminamos el espacio entre -p y la variable
-    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source $(DATABASE_CREATION);"
-    @echo "Importing population data..."
-    docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
+	docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
+	@echo "Waiting for MySQL to be ready..."
+	bash mysql_wait.sh
+	@echo "Importing database structure..."
+# Eliminamos el espacio entre -p y la variable
+	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) -e "source $(DATABASE_CREATION);"
+	@echo "Importing population data..."
+	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) --local-infile=1 -e "source $(DATABASE_POPULATION)"
 
 objects:
 	@echo "Create objects in database"
 	@for file in $(FILES); do \
 	    echo "Process $$file and add to the database: $(DATABASE_NAME)"; \
-	docker exec -it $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD) -e "source ./sql_project/database_objects/$$file.sql"; \
+	docker exec -i $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD) -e "source ./sql_project/database_objects/$$file.sql"; \
 	done
 
 test-db:
 	@echo "Testing the tables"
-	docker exec -it $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source ./sql_project/check_db_objects.sql";
+	docker exec -i $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source ./sql_project/check_db_objects.sql";
 
 access-db:
 	@echo "Access to db-client as root"
-    docker exec -it $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE)
+	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE)
 
 backup-db:
 	@echo "Back up database by structure and data"
-	docker exec -it $(SERVICE_NAME) mysqldump --routines=true  -u root -p$(PASSWORD) $(DATABASE) > ./backup/$(DATABASE)-backup.sql
+	docker exec -i $(SERVICE_NAME) mysqldump --routines=true  -u root -p$(PASSWORD) $(DATABASE) > ./backup/$(DATABASE)-backup.sql
 restore-db:
 	@echo "Restoring database from backup"
 	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE) < ./backup/$(DATABASE)-backup.sql
 	
 down:
 	@echo "Remove the Database"
-	docker exec -it $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD) --host $(HOST) --port $(PORT) -e "DROP DATABASE IF EXISTS $(DATABASE);"
+	docker exec -i $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD) --host $(HOST) --port $(PORT) -e "DROP DATABASE IF EXISTS $(DATABASE);"
 	@echo "Bye"
 	docker compose -f $(DOCKER_COMPOSE_FILE) down
