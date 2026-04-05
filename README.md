@@ -53,6 +53,7 @@ Al abrir el Codespace, el sistema detectará el archivo `docker-compose.yml`. Si
 MYSQL_DATABASE=clinica_resonancias
 MYSQL_ROOT_PASSWORD=root
 MYSQL_USER=root
+```
 
 ---
 
