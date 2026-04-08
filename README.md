@@ -10,6 +10,11 @@ Se iniciará con una base de datos transaccional con la cual recolectar informac
 
 ---
 
+# DER - INICIAL
+
+<img src="/workspaces/Proyecto_mineria_resonancia/Captura de pantalla 2026-04-05 152601.png">
+_________________________________________________________________________________________________________________________________
+
 ## 🏗️ Información importante sobre la estructura optada y algunas especificaciones
 Desde una perspectiva de arquitectura de datos, este diseño es altamente funcional y robusto para resolver la problemática planteada. La estructura captura los puntos críticos de fricción donde se pierde eficiencia operativa. Para transformar esta base transaccional (OLTP) en un Data Warehouse (DWH) enfocado en reducir cancelaciones y evaluar la aptitud del paciente, estas son las razones por las cuales el modelo actual es útil:
 
