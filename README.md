@@ -12,7 +12,7 @@ Se iniciará con una base de datos transaccional con la cual recolectar informac
 
 # DER - INICIAL
 
-<img src="/workspaces/Proyecto_mineria_resonancia/Captura de pantalla 2026-04-05 152601.png">
+!["DER-OLTP"](https://github.com/Sergio-Javier/Proyecto_mineria_resonancia/blob/main/Captura%20de%20pantalla%202026-04-05%20152601.png?raw=true)
 _________________________________________________________________________________________________________________________________
 
 ## 🏗️ Información importante sobre la estructura optada y algunas especificaciones
