@@ -2,64 +2,74 @@
 include .env
 export $(shell sed 's/=.*//' .env)
 
-SERVICE_NAME=mysql
-HOST=127.0.0.1
-PORT=3306
+# --- Variables de Conexión ---
+# Usamos los nombres de los servicios definidos en el docker-compose
+CONTAINER_OLTP=db_oltp
+CONTAINER_DW=db_dw
 
-PASSWORD=${MYSQL_ROOT_PASSWORD}
-DATABASE=${MYSQL_DATABASE}
-USER=${MYSQL_USER}
+# Usamos las variables nuevas del .env
+DB_OLTP=$(MYSQL_DATABASE_OLTP)
+DB_DW=$(MYSQL_DATABASE_DW)
+PASSWORD=$(MYSQL_ROOT_PASSWORD)
 
-DOCKER_COMPOSE_FILE=./docker-compose.yml
-DATABASE_CREATION=./sql_project/database_structure.sql
-DATABASE_POPULATION=./sql_project/population.sql
+# --- Rutas de Archivos ---
+# Transaccional (OLTP)
+STRUCT_OLTP=./sql_project/database_structure.sql
+POP_OLTP=./sql_project/population.sql
+OBJ_DIR_OLTP=./sql_project/database_objects/
 
-FILES=vistas funciones stored_procedures triggers roles_user
+# Data Warehouse (DW)
+STRUCT_DW=./sql_dw/dw_structure.sql
+POP_DW=./sql_dw/load_initial_data.sql
 
+# Objetos para la transaccional
+FILES_OLTP=vistas funciones stored_procedures triggers roles_user
 
-.PHONY: all up objects test-db access-db down
+.PHONY: all up objects-oltp access-oltp access-dw down backup-oltp
 
-all: info up objects
-
-info:
-	@echo "This is a project for $(DATABASE)"
-
+# Levanta todo y popula ambas bases
+all: up objects-oltp
 
 up:
-	@echo "Levantando contenedores..."
-	docker compose -f $(DOCKER_COMPOSE_FILE) up -d --build
-	@echo "Esperando validación..."
+	@echo "Levantando contenedores (OLTP y DW)..."
+	docker compose up -d --build
+	@echo "Esperando a que MySQL esté listo..."
 	bash mysql_wait.sh
-	@echo "Inyectando estructura..."
-	# Cambiamos -e "source..." por el redireccionamiento <
-	docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" $(DATABASE) < $(DATABASE_CREATION)
-	@echo "Importing population data..."
-	docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" --local-infile=1 $(DATABASE) < $(DATABASE_POPULATION)
+	
+	@echo "--- Inyectando Transaccional ($(DB_OLTP)) ---"
+	docker exec -i $(CONTAINER_OLTP) mysql -u root -p"$(PASSWORD)" $(DB_OLTP) < $(STRUCT_OLTP)
+	docker exec -i $(CONTAINER_OLTP) mysql -u root -p"$(PASSWORD)" --local-infile=1 $(DB_OLTP) < $(POP_OLTP)
+	
+	@echo "--- Inyectando Data Warehouse ($(DB_DW)) ---"
+	docker exec -i $(CONTAINER_DW) mysql -u root -p"$(PASSWORD)" $(DB_DW) < $(STRUCT_DW)
+	# Solo si tienes datos estáticos iniciales en el DW
+	if [ -f $(POP_DW) ]; then \
+		docker exec -i $(CONTAINER_DW) mysql -u root -p"$(PASSWORD)" $(DB_DW) < $(POP_DW); \
+	fi
 
-objects:
-	@echo "Creando objetos..."
-	@for file in $(FILES); do \
-	    echo "Procesando $$file en la base $(DATABASE)..."; \
-	    docker exec -i $(SERVICE_NAME) mysql -u root -p"$(PASSWORD)" $(DATABASE) < ./sql_project/database_objects/$$file.sql; \
+objects-oltp:
+	@echo "Creando objetos en la Transaccional..."
+	@for file in $(FILES_OLTP); do \
+		echo "Procesando $$file..."; \
+		docker exec -i $(CONTAINER_OLTP) mysql -u root -p"$(PASSWORD)" $(DB_OLTP) < $(OBJ_DIR_OLTP)$$file.sql; \
 	done
-	
-test-db:
-	@echo "Testing the tables"
-	docker exec -i $(SERVICE_NAME)  mysql -u$(MYSQL_USER) -p$(PASSWORD)  -e "source ./sql_project/check_db_objects.sql";
 
-access-db:
-	@echo "Access to db-client as root"
-	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE)
+# Accesos rápidos
+access-oltp:
+	docker exec -it $(CONTAINER_OLTP) mysql -u root -p$(PASSWORD) $(DB_OLTP)
 
-backup-db:
-	@echo "Back up database by structure and data"
-	docker exec -i $(SERVICE_NAME) mysqldump --routines=true  -u root -p$(PASSWORD) $(DATABASE) > ./backup/$(DATABASE)-backup.sql
-restore-db:
-	@echo "Restoring database from backup"
-	docker exec -i $(SERVICE_NAME) mysql -u root -p$(PASSWORD) $(DATABASE) < ./backup/$(DATABASE)-backup.sql
-	
+access-dw:
+	docker exec -it $(CONTAINER_DW) mysql -u root -p$(PASSWORD) $(DB_DW)
+
+# Backups independientes
+backup-oltp:
+	@mkdir -p ./backup
+	docker exec $(CONTAINER_OLTP) mysqldump --routines=true -u root -p$(PASSWORD) $(DB_OLTP) > ./backup/oltp-$(DB_OLTP).sql
+
+backup-dw:
+	@mkdir -p ./backup
+	docker exec $(CONTAINER_DW) mysqldump --routines=true -u root -p$(PASSWORD) $(DB_DW) > ./backup/dw-$(DB_DW).sql
+
 down:
-	@echo "Remove the Database"
-	docker exec -i $(SERVICE_NAME) mysql -u$(MYSQL_USER) -p$(PASSWORD) --host $(HOST) --port $(PORT) -e "DROP DATABASE IF EXISTS $(DATABASE);"
-	@echo "Bye"
-	docker compose -f $(DOCKER_COMPOSE_FILE) down
+	@echo "Bajando servicios y limpiando..."
+	docker compose down
