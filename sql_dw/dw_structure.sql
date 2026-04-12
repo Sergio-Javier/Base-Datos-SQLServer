@@ -6,7 +6,7 @@ USE dw_resonancias;
 -- Dimensión Tiempo: Vital para ver tendencias por mes, año o día de la semana.
 CREATE TABLE IF NOT EXISTS DIM_TIEMPO (
     id_tiempo INT PRIMARY KEY, -- Sin AUTO_INCREMENT
-    fecha DATE NOT NULL,
+    fecha DATE NOT NULL UNIQUE,
     anio INT NOT NULL,
     mes INT NOT NULL,
     dia INT NOT NULL,
