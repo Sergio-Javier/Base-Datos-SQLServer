@@ -36,6 +36,9 @@ INSERT INTO SEDE (nombre, direccion, localidad, provincia, telefono) VALUES ('In
 INSERT INTO PROFESIONAL (nombre, apellido, matricula, especialidad, estado) VALUES ();
 INSERT INTO PROFESIONAL (nombre, apellido, matricula, especialidad, estado) VALUES ();
 
+-- TIPO_ESTUDIO (AGREGAR LOS TIPOS DE ESTUDIOS NECESARIOS, RECORDAR QUE SE VINCULA AL PACIENTE Y TURNO, SI UN TURNO ES CANCELADO POR EJEMPLO POR NO TENER AYUNO, AGREGAR VALOR EN LA TABLA CATEGORIA Y SUBCATEGORIA CANCELACION)
+INSERT INTO TIPO_ESTUDIO (nombre_estudio, modalidad, duracion_estimada_min, requiere_contraste, requiere_ayuno) VALUES ();
+
 -- TIPO_PROTESIS
 INSERT INTO TIPO_PROTESIS (descripcion, material, modelo, compatible_rm) VALUES ();
 INSERT INTO TIPO_PROTESIS (descripcion, material, modelo, compatible_rm) VALUES ();
@@ -114,26 +117,26 @@ INSERT INTO MOTIVO_CANCELACION (id_categoria_cancelacion, id_subcategoria_cancel
 INSERT INTO MOTIVO_CANCELACION (id_categoria_cancelacion, id_subcategoria_cancelacion,descripcion) VALUES ('3',2,'El paciente no puede ser atendido por ausencia de personal');
 
 -- TURNO (8 son paceinte con protesis o marcapasos)
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 1, 1, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 2, 1, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 3, 1, 1, 2, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 4, 1, 1, 2, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 5, 1, 1, 3, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 6, 1, 1, 4, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 7, 1, 1, 5, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 8, 1, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 9, 1, 1, 'fecah y hora', 1);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 10, 1, 1,'fecah y hora', 1);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 11, 2, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 12, 2, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 13, 2, 1, 1, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 14, 2, 1, 2, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 15, 2, 1, 5, 'fecah y hora', 2);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 16, 2, 1, 6, 'fecah y hora', 4);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 17, 2, 1, 6, 'fecah y hora', 4);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 18, 2, 1, 'fecah y hora', 1);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 19, 2, 1, 'fecah y hora', 1);
-INSERT INTO TURNO (id_paciente, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, 20, 2, 1, 'fecah y hora', 1);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 1, 1, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 2, 1, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 3, 1, 1, 2, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 4, 1, 1, 2, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 5, 1, 1, 3, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 6, 1, 1, 4, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 7, 1, 1, 5, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 8, 1, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 9, 1, 1, 'fecah y hora', 1);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 10, 1, 1,'fecah y hora', 1);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 11, 2, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 12, 2, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 13, 2, 1, 1, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 14, 2, 1, 2, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 15, 2, 1, 5, 'fecah y hora', 2);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 16, 2, 1, 6, 'fecah y hora', 4);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 17, 2, 1, 6, 'fecah y hora', 4);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 18, 2, 1, 'fecah y hora', 1);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 19, 2, 1, 'fecah y hora', 1);
+INSERT INTO TURNO (id_paciente, id_tipo_estudio, id_sede, id_profesional, id_equipo, id_motivo_cancelacion, fecha_hora_turno, id_estado_turno, fecha_solicitud) VALUES (1, , 20, 2, 1, 'fecah y hora', 1);
 
 -- EVIDENCIA_ADJUNTA (al menos una evidencia adjunta por paciente protesis)
 INSERT INTO EVIDENCIA_ADJUNTA (id_paciente_protesis, tipo_documento, nombre_archivo, url_archivo, fecha_carga) VALUES (1);
