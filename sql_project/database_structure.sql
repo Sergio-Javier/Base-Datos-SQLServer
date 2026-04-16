@@ -50,14 +50,14 @@ CREATE TABLE IF NOT EXISTS PROFESIONAL (
     estado VARCHAR(50)
 );
 
-/*
 CREATE TABLE IF NOT EXISTS TIPO_ESTUDIO (
     id_tipo_estudio INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(150) NOT NULL,
-    requiere_triaje boolean NOT NULL DEFAULT FALSE, 
-    usa_contraste boolean NOT NULL DEFAULT FALSE    
+    nombre_estudio VARCHAR(150) NOT NULL,
+    modalidad VARCHAR(50),
+    duracion_estimada_min INT,
+    requiere_contraste BOOLEAN NOT NULL DEFAULT FALSE, 
+    requiere_ayuno BOOLEAN NOT NULL DEFAULT FALSE  
 );
-*/
 
 CREATE TABLE IF NOT EXISTS TIPO_PROTESIS (
     id_tipo_protesis INT AUTO_INCREMENT PRIMARY KEY,
@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS TURNO (
     id_turno INT AUTO_INCREMENT PRIMARY KEY,
     id_paciente INT NOT NULL,
     id_sede INT NOT NULL,
-    -- id_tipo_estudio INT NOT NULL,
+    id_tipo_estudio INT NOT NULL,
     id_profesional INT NOT NULL,
     id_equipo INT NOT NULL,
     id_motivo_cancelacion INT NULL, -- FK Agregada. Permite NULL porque no todos se cancelan.
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS TURNO (
     -- Campo observaciones eliminado
     FOREIGN KEY (id_paciente) REFERENCES PACIENTE(id_paciente) ON UPDATE CASCADE,
     FOREIGN KEY (id_sede) REFERENCES SEDE(id_sede) ON UPDATE CASCADE,
-    -- FOREIGN KEY (id_tipo_estudio) REFERENCES TIPO_ESTUDIO(id_tipo_estudio) ON UPDATE CASCADE,
+    FOREIGN KEY (id_tipo_estudio) REFERENCES TIPO_ESTUDIO(id_tipo_estudio) ON UPDATE CASCADE,
     FOREIGN KEY (id_profesional) REFERENCES PROFESIONAL(id_profesional) ON UPDATE CASCADE,
     FOREIGN KEY (id_equipo) REFERENCES EQUIPO(id_equipo) ON UPDATE CASCADE,
     FOREIGN KEY (id_motivo_cancelacion) REFERENCES MOTIVO_CANCELACION(id_motivo_cancelacion) ON UPDATE CASCADE,
