@@ -27,6 +27,7 @@ all: up objects-oltp
 up:
 	@echo "Levantando contenedor único de base de datos..."
 	docker compose up -d --build
+	sudo chown -R codespace:codespace data/ 2>/dev/null || true
 	@echo "Esperando a que MySQL esté listo..."
 	bash mysql_wait.sh
 	
@@ -62,5 +63,5 @@ access-db:
 	docker exec -it $(CONTAINER_NAME) mysql -u root -p$(PASSWORD)
 
 down:
-	@echo "Bajando servicios y limpiando volúmenes..."
-	docker compose down -v
+	@echo "Bajando servicios (manteniendo volúmenes)..."
+	docker compose down
