@@ -77,12 +77,6 @@ SELECT
     C.nombre_categoria,
     S.nombre_subcategoria,
     M.descripcion
-<<<<<<< HEAD
 FROM clinica_resonancias.MOTIVO_CANCELACION M
 INNER JOIN clinica_resonancias.SUBCATEGORIA_CANCELACION S ON M.id_subcategoria_cancelacion = S.id_subcategoria_cancelacion
 INNER JOIN clinica_resonancias.CATEGORIA_CANCELACION C ON S.id_categoria_cancelacion = C.id_categoria_cancelacion;
-=======
-FROM MOTIVO_CANCELACION M
-INNER JOIN SUBCATEGORIA_CANCELACION S ON M.id_subcategoria_cancelacion = S.id_subcategoria_cancelacion
-INNER JOIN CATEGORIA_CANCELACION C ON S.id_categoria_cancelacion = C.id_categoria_cancelacion;
->>>>>>> 9113752625146710a1992c6893379f41e7d64ece
