@@ -3,3 +3,4 @@
 .vscode/
 *.log
 docker/db_data/  # O la carpeta donde mapees el volumen de la DB
+data/  # Si tienes una carpeta para datos persistentes
