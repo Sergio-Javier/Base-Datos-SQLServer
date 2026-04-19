@@ -55,7 +55,7 @@ CALL PopulateDimTiempo('2024-01-01', '2026-12-31');
 -- Borramos el procedimiento después de usarlo (Limpieza de ingeniería)
 DROP PROCEDURE IF EXISTS PopulateDimTiempo;
 
--- Procedimiento para llenar la Dimensión de Paciente
+-- DIM_PACIENTE
 INSERT INTO DIM_PACIENTE (id_paciente_oltp, nombre_completo, sexo, rango_etario, obra_social)
 SELECT 
     P.id_paciente,
@@ -68,17 +68,17 @@ SELECT
         ELSE 'Adulto Mayor'
     END AS rango_etario,
     OS.nombre AS obra_social
-FROM PACIENTE P
-LEFT JOIN PACIENTE_COBERTURA PC ON P.id_paciente = PC.id_paciente
-LEFT JOIN OBRA_SOCIAL OS ON PC.id_obra_social = OS.id_obra_social
+FROM clinica_resonancias.PACIENTE P
+LEFT JOIN clinica_resonancias.PACIENTE_COBERTURA PC ON P.id_paciente = PC.id_paciente
+LEFT JOIN clinica_resonancias.OBRA_SOCIAL OS ON PC.id_obra_social = OS.id_obra_social
 WHERE PC.estado = 'Activo' OR PC.estado IS NULL;
 
--- Procedimiento para llenar la Dimensión de Motivo de Cancelación
+-- DIM MOTIVO
 INSERT INTO DIM_MOTIVO_CANCELACION (categoria, subcategoria, descripcion_motivo)
 SELECT 
     C.nombre_categoria,
     S.nombre_subcategoria,
     M.descripcion
-FROM MOTIVO_CANCELACION M
-INNER JOIN SUBCATEGORIA_CANCELACION S ON M.id_subcategoria_cancelacion = S.id_subcategoria_cancelacion
-INNER JOIN CATEGORIA_CANCELACION C ON S.id_categoria_cancelacion = C.id_categoria_cancelacion;
+FROM clinica_resonancias.MOTIVO_CANCELACION M
+INNER JOIN clinica_resonancias.SUBCATEGORIA_CANCELACION S ON M.id_subcategoria_cancelacion = S.id_subcategoria_cancelacion
+INNER JOIN clinica_resonancias.CATEGORIA_CANCELACION C ON S.id_categoria_cancelacion = C.id_categoria_cancelacion;
