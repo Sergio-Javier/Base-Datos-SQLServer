@@ -30,12 +30,18 @@ up:
 	@echo "Esperando a que MySQL esté listo..."
 	bash mysql_wait.sh
 	
+# ... dentro del bloque up: ...
 	@echo "--- Inyectando Estructuras ---"
+	# Esta línea crea la base de datos vacía antes de inyectar el archivo
+	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" -e "CREATE DATABASE IF NOT EXISTS $(DB_DW);"
+	
 	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_OLTP) < $(STRUCT_OLTP)
 	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_DW) < $(STRUCT_DW)
 	
-	@echo "--- Inyectando Datos Transaccionales (OLTP) ---"
-	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_OLTP) < $(POP_OLTP)
+# # --- Inyectando Datos Transaccionales (OLTP) ---
+	@echo "Inyectando datos (Modo Forzado y Redirección Local)..."
+	# Usamos -f para ignorar duplicados y concatenamos los comandos de FK
+	(echo "SET FOREIGN_KEY_CHECKS=0;"; cat ./sql_project/population.sql; echo "SET FOREIGN_KEY_CHECKS=1;") | docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_OLTP) -f
 	
 	@echo "--- Ejecutando Proceso ETL (DWH) ---"
 	@echo "Cargando Dimensiones..."
