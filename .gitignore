@@ -3,7 +3,7 @@
 .vscode/
 *.log
 docker/db_data/  # O la carpeta donde mapees el volumen de la DB
-/data # Si tienes una carpeta para datos persistentes de la aplicación
+data/ # Si tienes una carpeta para datos persistentes de la aplicación
 node_modules/  # Si usas Node.js para alguna parte del proyecto
 dist/  # Si tienes una carpeta de distribución o build
 *.env  # Para evitar subir archivos de configuración sensibles
