@@ -1,10 +1,8 @@
 USE dw_resonancias;
 
-set foreign_key_checks = 0; -- Desactivamos temporalmente para evitar errores de truncado
 TRUNCATE TABLE DIM_TIEMPO;
 TRUNCATE TABLE DIM_PACIENTE;
 TRUNCATE TABLE DIM_MOTIVO_CANCELACION;
-set foreign_key_checks = 1; -- Reactivamos después de limpiar las tablas
 
 -- Procedimiento para llenar la Dimensión de Tiempo
 DELIMITER //
