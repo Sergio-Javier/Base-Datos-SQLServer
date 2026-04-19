@@ -12,3 +12,6 @@ services:
       - "${PORT}:3306"
     volumes:
       - ./data:/var/lib/mysql
+      # - ./mysql:/var/lib/mysql
+      - ./sql_project:/sql_project
+      - ./backup:/backup
