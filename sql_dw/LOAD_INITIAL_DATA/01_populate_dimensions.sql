@@ -1,9 +1,5 @@
 USE dw_resonancias;
 
-SET FOREIGN_KEY_CHECKS = 0;
-
-TRUNCATE TABLE FACT_CANCELACIONES;
-TRUNCATE TABLE FACT_FINANZAS;
 TRUNCATE TABLE DIM_TIEMPO;
 TRUNCATE TABLE DIM_PACIENTE;
 TRUNCATE TABLE DIM_MOTIVO_CANCELACION;
@@ -84,5 +80,3 @@ SELECT
 FROM clinica_resonancias.MOTIVO_CANCELACION M
 INNER JOIN clinica_resonancias.SUBCATEGORIA_CANCELACION S ON M.id_subcategoria_cancelacion = S.id_subcategoria_cancelacion
 INNER JOIN clinica_resonancias.CATEGORIA_CANCELACION C ON S.id_categoria_cancelacion = C.id_categoria_cancelacion;
-
-SET FOREIGN_KEY_CHECKS = 1;
