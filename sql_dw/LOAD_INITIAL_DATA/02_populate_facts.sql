@@ -1,9 +1,7 @@
 USE dw_resonancias;
 
-SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE FACT_CANCELACIONES;
 TRUNCATE TABLE FACT_FINANZAS;
-SET FOREIGN_KEY_CHECKS = 1;
 
 -- Procedimiento para llenar la tabla de hechos de cancelaciones
 
