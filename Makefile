@@ -49,6 +49,8 @@ up:
 	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_DW) < $(POP_DW_DIM)
 	@echo "Cargando Fact Tables..."
 	docker exec -i $(CONTAINER_NAME) mysql -u root -p"$(PASSWORD)" $(DB_DW) < $(POP_DW_FACTS)
+	sudo chown -R codespace:codespace data/ 2>/dev/null || true
+	git ls-files data/ | xargs -r git update-index --skip-worktree 2>/dev/null || true
 
 objects-oltp:
 	@echo "Creando objetos adicionales en la Transaccional..."
