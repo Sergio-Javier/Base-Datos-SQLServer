@@ -1,30 +1,14 @@
 version: '3.8'
 
 services:
-  db-transaccional:
+  db-server:
     image: mysql:8.0
-    container_name: db_oltp
+    container_name: db-server
+    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE_OLTP}
-      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: ${MYSQL_DATABASE_OLTP} # Creará la transaccional al inicio
     ports:
-      - "3307:3306"
-    env_file: .env
+      - "${PORT}:3306"
     volumes:
-      - ./sql_project:/docker-entrypoint-initdb.d
-      - ./sql_project/data_csv:/var/lib/mysql-files
-      - ./backup:/backup
-
-  db-datawarehouse:
-    image: mysql:8.0
-    container_name: db_dw
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE_DW}
-      MYSQL_ROOT_HOST: "%"
-    ports:
-      - "3307:3306" # Puerto 3307 en tu PC apunta al 3306 del contenedor
-    env_file: .env
-    volumes:
-      - ./sql_dw:/docker-entrypoint-initdb.d
+      - ./data:/var/lib/mysql
