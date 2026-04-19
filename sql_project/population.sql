@@ -349,11 +349,11 @@ INSERT INTO ESTUDIO (id_turno, concepto_general, tipo_estudio, requiere_triaje, 
 
 -- RESULTADO (CONSIDERAR QUE EL RESULTADO TIENE QUE SER DUESPUES DE LA FECHA DE TURNO!)
 INSERT INTO RESULTADO (id_estudio, fecha_resultado, conclusion, informe, url_informe) VALUES 
-(9, '2024-01-12', NULL, NULL, 'https://clinica.com/informes/res_001.pdf'),
-(10, '2024-01-12', NULL, NULL, 'https://clinica.com/informes/res_002.pdf'),
-(11, '2024-01-13', NULL, NULL, 'https://clinica.com/informes/res_003.pdf'),
-(12, '2024-01-13', NULL, NULL, 'https://clinica.com/informes/res_004.pdf'),
-(13, '2024-01-14', NULL, NULL, 'https://clinica.com/informes/res_005.pdf');
+(1, '2024-01-12', NULL, NULL, 'https://clinica.com/informes/res_001.pdf'),
+(2, '2024-01-12', NULL, NULL, 'https://clinica.com/informes/res_002.pdf'),
+(3, '2024-01-13', NULL, NULL, 'https://clinica.com/informes/res_003.pdf'),
+(4, '2024-01-13', NULL, NULL, 'https://clinica.com/informes/res_004.pdf'),
+(5, '2024-01-14', NULL, NULL, 'https://clinica.com/informes/res_005.pdf');
 
 /*
 -- COSTO_ESTUDIO  
@@ -362,11 +362,11 @@ INSERT INTO COSTO_ESTUDIO (id_estudio, costo_insumo, costo_profesional, costo_to
 
 -- FACTURACION
 INSERT INTO FACTURACION (id_paciente, id_estudio, id_medio_pago, fecha_facturacion, monto_cobertura, monto_total, estado_pago, numero_comprobante) VALUES 
-(1, 9, 1, '2024-01-10', 36000.00, 45000.00, 'PAGADO', 'FAC-0001'),
-(2, 10, 2, '2024-01-10', 44000.00, 55000.00, 'PAGADO', 'FAC-0002'),
-(4, 11, 3, '2024-01-11', 30400.00, 38000.00, 'PENDIENTE', 'FAC-0003'),
-(6, 12, 1, '2024-01-11', 42000.00, 42000.00, 'PAGADO', 'FAC-0004'),
-(7, 13, 2, '2024-01-12', 48000.00, 60000.00, 'PAGADO', 'FAC-0005');
+(1, 1, 1, '2024-01-10', 36000.00, 45000.00, 'PAGADO', 'FAC-0001'),
+(2, 2, 2, '2024-01-10', 44000.00, 55000.00, 'PAGADO', 'FAC-0002'),
+(4, 3, 3, '2024-01-11', 30400.00, 38000.00, 'PENDIENTE', 'FAC-0003'),
+(6, 4, 1, '2024-01-11', 42000.00, 42000.00, 'PAGADO', 'FAC-0004'),
+(7, 5, 2, '2024-01-12', 48000.00, 60000.00, 'PAGADO', 'FAC-0005');
 
 -- DETALLE_FACTURACION 
 INSERT INTO DETALLE_FACTURACION (id_facturacion, concepto, cantidad, precio_unitario, descuento, importe, fecha_desde, fecha_hasta) VALUES 
