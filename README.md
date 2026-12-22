@@ -9,10 +9,6 @@ Realizar una base de datos específica que cargue los datos de los pacientes que
 Se iniciará con una base de datos transaccional con la cual recolectar información general del paciente para luego poder realizar una agrupación para un análisis más específico, donde se obtendrá información variada de la cantidad de pacientes atendidos en determinado tiempo, la división de los grupos demográficos, quienes fueron aptos o no, etc.
 
 ---
-
-# DER - INICIAL
-
-!["DER-OLTP"]()
 _________________________________________________________________________________________________________________________________
 
 ## 🏗️ Información importante sobre la estructura optada y algunas especificaciones
@@ -103,28 +99,3 @@ database_objects/: Carpeta con scripts individuales para Vistas, Funciones y Sto
 check_db_objects.sql: Consultas de auditoría para verificar el estado de la DB.
 
 ---
-
-# 🤝 Reglas de Sincronización
-
-No subas el archivo .env: Ya está configurado en el .gitignore.
-
-Actualizaciones: Si un compañero añade una nueva vista o tabla, haz git pull y luego ejecuta make all para actualizar tu base de datos local.
-
-Docker: Recuerda que si cambias tu contraseña en el .env, deberás ejecutar docker compose down -v para que MySQL tome los nuevos cambios.
-
----
-
-# ✅ ¿Cómo sé si todo funcionó?
-Una vez ejecutado make all, puedes correr make test-db. Deberías ver un listado de tablas como PACIENTE, TURNO y TRIAJE_BIOSEGURIDAD indicando que el entorno está listo para el análisis de datos.
-
----
-
-#👥 Cómo trabajarán ellos en conjunto
-
-Para que todos vean el progreso y no haya choques, diles que sigan esta rutina:
-
-* Antes de empezar el día: Ejecutar git pull para descargar lo que otros subieron.
-
-* Sincronizar la DB: Después del pull, ejecutar make all. Esto actualizará su base de datos local en Docker con las nuevas tablas o cambios que hicieron sus compañeros.
-
-* Subir avances: Cuando terminen un archivo en database_objects/, hacer git add, git commit y git push.
